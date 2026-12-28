@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>King Barbearia | Agende seu horário</title>
+<style>
+:root{--gold:#c9a34a;--gold2:#f0d58a;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f5f1e8;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid #493b1d;backdrop-filter:blur(10px)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:18px;font-weight:bold;letter-spacing:2px}.brand img{width:54px;height:54px;object-fit:cover;border-radius:50%;border:1px solid #c9a34a;box-shadow:0 0 16px #c9a34a55}.brand small{display:block;font:10px Arial;letter-spacing:4px;color:#eee;margin-top:4px}
+nav a{color:#eee;text-decoration:none;margin-left:22px;font-size:13px}nav a:hover{color:var(--gold2)}
+.hero{min-height:580px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:linear-gradient(#0009,#000b),url('assets/IMG_1194.jpeg') center 42%/cover}
+.hero-inner{max-width:760px}.hero-logo{display:block;width:clamp(120px,19vw,178px);height:clamp(120px,19vw,178px);object-fit:cover;border-radius:50%;border:2px solid #c9a34a;margin:0 auto 22px;box-shadow:0 0 30px #c9a34a55}.eyebrow{color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:12px}
+h1{font:clamp(42px,8vw,76px) Georgia,serif;margin:18px 0 12px;color:#fff}h1 span{color:var(--gold2)}
+.hero p{color:#ddd;font-size:17px;line-height:1.6}.btn{display:inline-block;border:0;border-radius:3px;padding:15px 24px;background:linear-gradient(120deg,#9d7627,#ead28a);color:#120e06;text-decoration:none;font-weight:bold;letter-spacing:.5px;cursor:pointer}
+section{max-width:1120px;margin:auto;padding:72px 22px}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font:36px Georgia,serif;margin:8px 0;color:var(--gold2)}.section-head p{color:var(--muted);margin:0}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.service,.booking-card{background:var(--panel);border:1px solid #342b19;padding:19px;border-radius:5px}
+.service{display:flex;justify-content:space-between;gap:12px;align-items:center}.service strong{font-size:14px}.price{color:var(--gold2);font-weight:bold;white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery img{width:100%;height:260px;object-fit:cover;border-radius:4px;border:1px solid #3d321d}.gallery img.wide{object-position:center}
+.booking-wrap{max-width:760px;margin:auto}.booking-card{padding:26px}
+label{display:block;font-size:13px;color:#ddd;margin:14px 0 7px}
+input,select{width:100%;padding:13px;background:#090909;border:1px solid #554522;border-radius:3px;color:#fff;font-size:15px}
+input:focus,select:focus{outline:1px solid var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;min-height:48px}.slot-area{margin-top:18px;padding:17px;background:#0e0e0e;border:1px solid #59451e;border-radius:5px}.slot-area h3{margin:0 0 5px;color:var(--gold2);font:22px Georgia,serif}.slot-help{font-size:12px;color:#aaa;margin:0 0 12px;line-height:1.5}.slot-status{font-size:13px;color:#d8c48e;margin:10px 0 0}.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}.slot.selected{box-shadow:0 0 0 2px #f0d58a}.selected-time{color:var(--gold2);font-weight:bold}
+.slot{background:#0b0b0b;color:#eee;border:1px solid #554522;padding:11px 5px;cursor:pointer;border-radius:3px}.slot.selected{background:var(--gold);color:#111;border-color:var(--gold)}
+.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.note{font-size:12px;color:#aaa;line-height:1.5}.full{width:100%;margin-top:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.product{padding:20px;border:1px solid #342b19;background:#111;text-align:center}.product b{display:block;color:var(--gold2);margin-top:8px}
+footer{border-top:1px solid #493b1d;text-align:center;padding:30px 18px;color:#aaa;font-size:13px}footer b{color:var(--gold2)}
+.toast{display:none;margin-top:15px;padding:13px;background:#1c2418;border:1px solid #52633c;color:#d9edc7}
+@media(max-width:700px){.brand img{width:46px;height:46px}.nav{padding:10px 14px}nav a{margin-left:10px;font-size:11px}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:210px}.grid2{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.hero{min-height:500px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><img src="assets/logo-king-original.jpg" alt="Logo oficial King Barbearia"><span>KING<small>BARBEARIA</small></span></div><nav><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#local">Localização</a></nav></div></header>
+<main>
+<div class="hero"><div class="hero-inner"><img class="hero-logo" src="assets/logo-king-original.jpg" alt="Logo oficial King Barbearia"><div class="eyebrow">Desde 2019 · Estilo e tradição</div><h1>Seu estilo.<br><span>Nossa prioridade.</span></h1><p>Seu próximo visual começa com um bom atendimento.<br>Escolha seu barbeiro e reserve seu horário.</p><a class="btn" href="#agendar">AGENDAR HORÁRIO</a></div></div>
+<section id="servicos"><div class="section-head"><div class="eyebrow">Nosso menu</div><h2>Serviços & valores</h2><p>Qualidade em cada detalhe.</p></div><div class="services">
+<div class="service"><strong>Corte</strong><span class="price">R$ 50</span></div>
+<div class="service"><strong>Barba expressa</strong><span class="price">R$ 45</span></div>
+<div class="service"><strong>Barba com toalha quente</strong><span class="price">R$ 50</span></div>
+<div class="service"><strong>Botox capilar</strong><span class="price">R$ 85</span></div>
+<div class="service"><strong>Sobrancelha</strong><span class="price">R$ 15</span></div>
+<div class="service"><strong>Pezinho</strong><span class="price">R$ 20</span></div>
+</div></section>
+<section><div class="section-head"><div class="eyebrow">Cuide do seu visual</div><h2>Produtos</h2></div><div class="products">
+<div class="product">Pomadas modeladoras<b>R$ 45</b></div><div class="product">Balm<b>R$ 60</b></div><div class="product">Óleo para barba<b>R$ 45</b></div>
+</div></section>
+<section><div class="section-head"><div class="eyebrow">Nosso trabalho</div><h2>Galeria King</h2><p>Trabalhos e ambiente da nossa barbearia.</p></div><div class="gallery">
+<img src="assets/IMG_1198.jpeg" alt="Corte degradê"><img src="assets/IMG_1197.jpeg" alt="Acabamento do corte"><img src="assets/IMG_1196.jpeg" alt="Produtos para cabelo"><img src="assets/IMG_1193.jpeg" alt="Interior da King Barbearia"><img src="assets/IMG_1194.jpeg" alt="Atendimento na barbearia"><img src="assets/IMG_1195.jpeg" alt="Fachada da barbearia"><img src="assets/IMG_1191.jpeg" alt="Corte cacheado"><img src="assets/IMG_1192.jpeg" alt="Corte masculino">
+</div></section>
+<section id="agendar"><div class="section-head"><div class="eyebrow">Reserve seu momento</div><h2>Agende seu horário</h2><p>Agendas independentes para cada barbeiro · atendimentos em blocos de 30 minutos.</p></div>
+<div class="booking-wrap"><div class="booking-card">
+<div class="grid2"><div><label for="barber">Escolha o barbeiro</label><select id="barber"><option value="Ricardo">Ricardo</option><option value="Gustavo">Gustavo</option></select></div><div><label for="service">Serviço</label><select id="service"><option>Corte — R$ 50</option><option>Barba expressa — R$ 45</option><option>Barba com toalha quente — R$ 50</option><option>Botox capilar — R$ 85</option><option>Sobrancelha — R$ 15</option><option>Pezinho — R$ 20</option></select></div></div>
+<label for="date">1. Escolha o dia</label><input type="date" id="date">
+<div class="slot-area" id="slotArea"><h3>2. Escolha um horário</h3><p class="slot-help">Primeiro selecione o barbeiro e a data. Em seguida, os horários para solicitar serão exibidos aqui, em intervalos de 30 minutos.</p><div id="slots" class="slots"><span class="note">Aguardando a seleção da data.</span></div><p class="slot-status" id="slotStatus" aria-live="polite">Nenhum horário selecionado.</p></div>
+<div class="grid2"><div><label for="client">Seu nome</label><input id="client" placeholder="Nome completo"></div><div><label for="phone">WhatsApp</label><input id="phone" placeholder="(87) 9xxxx-xxxx" inputmode="tel"></div></div>
+<p class="note">Funcionamento: segunda a sexta, das 9h às 18h30; sábado, das 9h às 17h; domingo fechado. Sem intervalo de almoço. Cada atendimento ocupa 30 minutos. É necessário agendar com pelo menos 30 minutos de antecedência. O horário será confirmado pela equipe pelo WhatsApp.</p>
+<button class="btn full" id="confirm">CONFIRMAR PELO WHATSAPP</button><div class="toast" id="toast"></div>
+</div>
+<div class="booking-card" style="margin-top:18px">
+  <h3 style="color:var(--gold2);margin-top:0">Painel dos barbeiros</h3>
+  <p class="note">Área de bloqueio de agenda. Os bloqueios desta versão ficam salvos somente neste navegador/aparelho; para sincronizar com os clientes e com os dois barbeiros em celulares diferentes, será necessário conectar um banco de dados.</p>
+  <div class="grid2">
+    <div><strong>Ricardo</strong><button type="button" class="btn full" data-block="Ricardo">Bloquear horário/dia</button><button type="button" class="btn full" style="background:#333;color:#fff" data-unblock="Ricardo">Liberar bloqueio</button></div>
+    <div><strong>Gustavo</strong><button type="button" class="btn full" data-block="Gustavo">Bloquear horário/dia</button><button type="button" class="btn full" style="background:#333;color:#fff" data-unblock="Gustavo">Liberar bloqueio</button></div>
+  </div>
+  <p class="note" id="adminStatus" aria-live="polite"></p>
+</div>
+</div></section>
+<section id="local"><div class="section-head"><div class="eyebrow">Venha nos visitar</div><h2>King Barbearia</h2><p>Rua Souza Júnior, 329 · Centro</p><p>Segunda a sexta: 9h às 18h30 · Sábado: 9h às 17h</p></div></section>
+</main><footer><b>KING BARBEARIA</b><br>Seu estilo, nossa prioridade.</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const dateEl = $('date'), barberEl = $('barber'), serviceEl = $('service');
+  const slotsEl = $('slots'), slotStatus = $('slotStatus'), confirmBtn = $('confirm');
+  const toast = $('toast'), adminStatus = $('adminStatus');
+  const STORAGE_KEY = 'king-barbearia-blocks-v1';
+  let chosenTime = '';
+  const todayLocal = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const readBlocks = () => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch (_) { return {}; }
+  };
+  const writeBlocks = (data) => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  const keyFor = (barber, date) => `${barber}|${date}`;
+  const parseLocalDate = (value) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return null;
+    const d = new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+    return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2])-1 && d.getDate() === Number(m[3]) ? d : null;
+  };
+  dateEl.min = todayLocal();
+
+  function resetChoice(message) {
+    chosenTime = '';
+    slotStatus.textContent = message || 'Nenhum horário selecionado.';
+  }
+  function renderSlots() {
+    resetChoice('Nenhum horário selecionado.');
+    slotsEl.innerHTML = '';
+    const dateValue = dateEl.value;
+    const date = parseLocalDate(dateValue);
+    if (!date) {
+      slotsEl.innerHTML = '<span class="note">Escolha uma data válida para visualizar os horários.</span>';
+      return;
+    }
+    const weekday = date.getDay();
+    if (weekday === 0) {
+      slotsEl.innerHTML = '<span class="note">A King Barbearia não funciona aos domingos. Escolha outro dia.</span>';
+      resetChoice('Sem expediente nesta data.');
+      return;
+    }
+    const closing = weekday === 6 ? 17*60 : 18*60+30;
+    const blocks = readBlocks()[keyFor(barberEl.value, dateValue)] || [];
+    const now = new Date();
+    const earliest = new Date(now.getTime() + 30*60*1000);
+    let count = 0;
+    for (let mins = 9*60; mins+30 <= closing; mins += 30) {
+      const hh = String(Math.floor(mins/60)).padStart(2,'0');
+      const mm = String(mins%60).padStart(2,'0');
+      const time = `${hh}:${mm}`;
+      const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(mins/60), mins%60);
+      const blocked = blocks.includes(time);
+      const tooSoon = start.getTime() < earliest.getTime();
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'slot'; button.textContent = blocked ? `${time} · bloqueado` : time;
+      button.disabled = blocked || tooSoon;
+      button.setAttribute('aria-label', blocked ? `${time}, bloqueado pelo barbeiro` : tooSoon ? `${time}, exige 30 minutos de antecedência` : `Selecionar ${time}`);
+      button.addEventListener('click', () => {
+        chosenTime = time;
+        slotsEl.querySelectorAll('.slot').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); });
+        button.classList.add('selected'); button.setAttribute('aria-pressed','true');
+        slotStatus.textContent = `Horário escolhido: ${time} · ${barberEl.value}`;
+      });
+      slotsEl.appendChild(button);
+      if (!blocked && !tooSoon) count++;
+    }
+    if (count) slotStatus.textContent = `${count} horários disponíveis. Selecione um horário acima.`;
+    else slotStatus.textContent = 'Não há horários disponíveis para esta data e barbeiro.';
+  }
+
+  dateEl.addEventListener('change', renderSlots);
+  barberEl.addEventListener('change', renderSlots);
+  serviceEl.addEventListener('change', renderSlots);
+
+  document.querySelectorAll('[data-block]').forEach(button => button.addEventListener('click', () => {
+    const barber = button.dataset.block;
+    const date = prompt(`Bloquear agenda de ${barber}. Informe a data (AAAA-MM-DD):`);
+    if (!parseLocalDate(date)) { if (date !== null) alert('Data inválida. Use AAAA-MM-DD.'); return; }
+    const choice = prompt('Digite DIA para bloquear o dia inteiro ou informe um horário inicial (ex.: 14:00):');
+    if (choice === null) return;
+    const data = readBlocks(), key = keyFor(barber,date);
+    if (choice.trim().toUpperCase() === 'DIA') {
+      data[key] = Array.from({length:19},(_,i)=>`${String(9+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`).filter(t => { const [h,m]=t.split(':').map(Number); return h*60+m+30 <= (parseLocalDate(date).getDay()===6?1020:1110); });
+    } else {
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(choice.trim())) { alert('Horário inválido. Exemplo: 14:00.'); return; }
+      const end = prompt('Informe o horário final do bloqueio (exclusivo), ex.: 15:30:');
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(end || '')) { if(end!==null) alert('Horário final inválido.'); return; }
+      const toMin = t => {const [h,m]=t.split(':').map(Number);return h*60+m;};
+      const a=toMin(choice.trim()), b=toMin(end.trim());
+      if (b<=a || a<540 || b>(parseLocalDate(date).getDay()===6?1020:1110) || a%30 || b%30) { alert('Use um intervalo válido de 30 em 30 minutos, dentro do expediente.'); return; }
+      data[key] = [...new Set([...(data[key]||[]), ...Array.from({length:(b-a)/30},(_,i)=>{const n=a+i*30;return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;})])];
+    }
+    writeBlocks(data); adminStatus.textContent = `Bloqueio salvo para ${barber} em ${date}.`; if (barberEl.value===barber && dateEl.value===date) renderSlots();
+  }));
+  document.querySelectorAll('[data-unblock]').forEach(button => button.addEventListener('click', () => {
+    const barber=button.dataset.unblock;
+    const date=prompt(`Liberar bloqueios de ${barber}. Informe a data (AAAA-MM-DD):`);
+    if (!parseLocalDate(date)) { if(date!==null) alert('Data inválida. Use AAAA-MM-DD.'); return; }
+    const data=readBlocks(); delete data[keyFor(barber,date)]; writeBlocks(data);
+    adminStatus.textContent=`Bloqueios removidos para ${barber} em ${date}.`; if(barberEl.value===barber && dateEl.value===date) renderSlots();
+  }));
+
+  confirmBtn.addEventListener('click', () => {
+    const name=$('client').value.trim(), phone=$('phone').value.trim();
+    const date=parseLocalDate(dateEl.value);
+    if (!date || !chosenTime || !name || !phone) { alert('Preencha seu nome e WhatsApp, escolha a data e toque em um horário disponível.'); return; }
+    const weekday=date.getDay(), closing=weekday===6?1020:1110;
+    const [h,m]=chosenTime.split(':').map(Number);
+    const appointment=new Date(date.getFullYear(),date.getMonth(),date.getDate(),h,m);
+    const blocked=(readBlocks()[keyFor(barberEl.value,dateEl.value)]||[]).includes(chosenTime);
+    if (weekday===0 || blocked || appointment.getTime()<Date.now()+30*60*1000 || h*60+m+30>closing) {
+      alert('Esse horário não está disponível. Escolha outro.'); renderSlots(); return;
+    }
+    const [year,month,day]=dateEl.value.split('-');
+    const msg=['Olá! Quero solicitar um agendamento na KING BARBEARIA:',`Nome: ${name}`,`WhatsApp: ${phone}`,`Barbeiro: ${barberEl.value}`,`Serviço: ${serviceEl.value}`,`Data: ${day}/${month}/${year}`,`Horário escolhido: ${chosenTime}`,'','Por favor, confirme a disponibilidade.'].join('\n');
+    toast.style.display='block'; toast.textContent='Abrindo o WhatsApp. Para concluir, toque em ENVIAR. O horário só fica confirmado após a resposta da King.';
+    window.location.href='https://wa.me/5587988124121?text='+encodeURIComponent(msg);
+  });
+  renderSlots();
+})();
+</script></body></html>
